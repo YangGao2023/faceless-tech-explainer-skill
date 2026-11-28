@@ -14,7 +14,7 @@ A battle-tested production playbook for making 2-5 minute AI tutorials, tool dem
 ## 0. Beginner-proof preflight (install location & missing tools)
 
 Assume the user does not code and has never set up video tools:
-1. **Skill install location**: if asked to install this skill, place the entire `faceless-tech-explainer/` folder (including `SKILL.md` and `references/`) into the active agent's skills directory (`~/.claude/skills/`, `~/.codex/skills/`, `~/.gemini/config/skills/`, or prepare a `.zip` for Doubao Desktop `技能 → 我的技能 → 上传技能`).
+1. **Skill install location**: if asked to install this skill, place the entire `faceless-tech-explainer/` folder (including `SKILL.md` and `references/`) into the active agent's local skills directory (`~/.claude/skills/`, `~/.codex/skills/`, `~/.gemini/config/skills/`, or `~/.agents/skills/` for Doubao Desktop Local PC Mode & cross-agent standard).
 2. **Check & auto-install tools (ask permission once in plain words)**: test `ffmpeg -version`, `python --version` (or `python3`), `edge-tts --version`, and `node -v`. Install what is missing (`winget install Gyan.FFmpeg` / `brew install ffmpeg`, `pip install edge-tts`, `npm i playwright && npx playwright install chromium`).
 3. **Never dump raw logs on beginners**: handle errors quietly, offer clean fallbacks (e.g., use user-supplied recordings or Playwright screen captures when no B-roll is provided), and talk to the user in plain everyday words.
 
