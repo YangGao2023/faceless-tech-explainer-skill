@@ -1,40 +1,44 @@
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-# faceless-tech-explainer(无真人出镜的科技讲解片)
+# faceless-tech-explainer（小白一听就懂的科技讲解与 AI 演示片）
 
-给 Claude Code 和 Codex 用的免费技能。2 到 5 分钟、无真人出镜的科技讲解、工具实测和产品片的做法:选题、用真实素材和真录屏代替生成界面、锁定视觉风格、节奏、配音与字幕。
+给**任何能操作电脑的 AI 智能体**用的免费技能（豆包电脑版「办公任务」、Claude Code、Codex、Antigravity 全通用）。2 到 5 分钟科技教程、AI 演示与产品片的完整拍法：零技术黑话、不铺柱状数据报表、卡片全放会播放的真实视频、按钮局部 3 倍放大加巨型鼠标和荧光黄划重点、活泼人物出镜配侧边大弹卡、每 4–8 秒切新画面，附现成网页舞台骨架模板。
 
-全是文字,没有要运行的脚本,也不往外发任何数据。
+全部是人眼能看清的纯文字说明书，没有隐藏脚本，不往外发数据。
 
-## 效果示例
+## 不会操作？10 秒让你的 AI 自动装好（零基础推荐）
 
-随这个技能的视频一起补上。
+你不用懂 GitHub、不用敲一行代码。打开你电脑上任意 AI 智能体，直接把下面这句话发给它：
 
-## 视频
+> `帮我从 https://github.com/YangGao2023/faceless-tech-explainer-skill 下载并把 faceless-tech-explainer 技能装进你正在用的技能目录（比如 ~/.claude/skills、~/.codex/skills、~/.gemini/config/skills，如果是豆包电脑版就帮我准备好导入），装完告诉我。`
 
-即将发布。
+<details>
+<summary>方式二：手动安装（给熟悉命令行的开发者）</summary>
 
-## 安装
-
-Claude Code:
-
-```
+Claude Code：
+```bash
 git clone https://github.com/YangGao2023/faceless-tech-explainer-skill
 cp -r faceless-tech-explainer-skill/faceless-tech-explainer ~/.claude/skills/
 ```
 
-Codex:把同一个文件夹复制到 `~/.codex/skills/`。Windows 上复制到用户目录下的 `.claude\skills` 或 `.codex\skills`。新开一个对话,直接用大白话说要做什么。
+Codex：把同一个文件夹复制到 `~/.codex/skills/`。Windows 复制到用户目录下的 `.claude\skills` 或 `.codex\skills`，新开对话即可。豆包电脑版也可在「技能 → 我的技能 → 上传技能」直接导入。
+
+</details>
+
+## 效果示例与视频
+
+随对应视频一起补上。
 
 ## 更多技能
 
-这个技能是一整套 AI 做视频技能里的一个:剧本、分镜提示词、表演、剪辑、封面、发布、复盘。见 [ai-video-skills](https://github.com/YangGao2023/ai-video-skills)。
+这个技能是一整套 AI 做视频技能里的一个：爆款拆解、科技讲解、剧本、分镜、表演、剪辑、封面、发布、复盘，可以自由组合使用。见 [ai-video-skills](https://github.com/YangGao2023/ai-video-skills)。
 
-## 在手机上用这个技能:YAAH
+## 在手机上用这个技能：YAAH
 
-YAAH 是一个 iPhone App,让你用语音或打字,指挥你自己 Mac 或 Windows 电脑上正在运行的 Claude Code 和 Codex。AI 需要权限时,请求会出现在手机上,你点允许或拒绝。只要电脑开着、连着网,你不在电脑前也能一步步看它在做什么。
+YAAH 是一个 iPhone App，让你用语音或打字，指挥你自己 Mac 或 Windows 电脑上正在运行的 Claude Code 和 Codex。AI 需要权限时，请求会出现在手机上，你点允许或拒绝。只要电脑开着、连着网，你不在电脑前也能一步步看它在做什么。
 
-- App Store:https://apps.apple.com/us/app/yaah-ai-agents/id6780028804
-- 网站:https://yaah.ai
+- App Store：https://apps.apple.com/us/app/yaah-ai-agents/id6780028804
+- 网站：https://yaah.ai
 
 <p>
 <img src="assets/yaah-01-home.jpg" alt="YAAH 首页" width="220">
@@ -44,4 +48,4 @@ YAAH 是一个 iPhone App,让你用语音或打字,指挥你自己 Mac 或 Windo
 
 ## 许可证
 
-MIT,见 [LICENSE](LICENSE)。可以修改、可以商用;名字不在许可范围内,见 [TRADEMARK.md](TRADEMARK.md)。
+MIT，见 [LICENSE](LICENSE)。可以修改、可以商用；名字不在许可范围内，见 [TRADEMARK.md](TRADEMARK.md)。

@@ -1,62 +1,78 @@
 ---
 name: faceless-tech-explainer
-description: Use to produce a faceless tech video of 2-5 minutes - a tutorial, an AI tool test, a product film or a comparison. Covers choosing the topic from the last 48 hours, real footage and real screen recordings instead of generated UI, one locked visual style, pacing and sync rules, voice and single-line subtitles, and review structure.
+description: Produce engaging 2-5 minute tech tutorials, AI tool demos, and product videos that complete beginners can understand without code jargon. Covers beginner-friendly plain-language scripting, real moving video inside cards (zero static PPTs or data chart walls), 3x UI zoom + oversized cursor + highlight callouts, lively presenter side pop-ups, 4-8s visual refresh cadence, single-line subtitles, and a starter HTML stage blueprint.
 ---
 
-# Faceless tech explainer
+# Tech explainer & AI demo production skill (`faceless-tech-explainer`)
 
-A recipe, not a template. Numbers below are house conventions from our own production and from two third-party creators we studied; they are not platform facts. Test them against your own retention graph.
+A battle-tested production playbook for making 2-5 minute AI tutorials, tool demos, and product videos that **feel effortless to watch even if the viewer has never written a line of code**.
 
-## 1. Pick the topic
+- **Works 100% faceless** (voiceover + live screen recordings + real moving video cards) **or with an optional** lively on-screen host/avatar (see Section 4).
+- **Works completely standalone**, and gets even stronger when combined with optional companion skills from `ai-video-skills` (`distill-video`, `cover-specs`, `video-packaging`, `multi-platform-release`). If those companion skills are not installed, do not fail or search for missing folders — handle covers, titles, and export cleanly right here.
+- **Always deliver a playable MP4 video**: organize every project in a clean folder (`./video-project/{assets,stage,out}/`) and render a finished `out/final_1080p.mp4` (never stop at a raw `stage.html` file). See `references/stage-blueprint.md` for the full Voice -> Single-Line ASS Subtitles -> Transparent Stage Capture -> FFmpeg MP4 pipeline.
 
-- Open with a topic from the last 48 hours of real news or releases when the video is about news. Check the date, product name and numbers against the first-party source before they go on screen.
-- Topics that earned views in one published channel analysis (second-hand, not verified by us): a test that spends real money or follows fixed rules ("I gave an AI 100 dollars"), a calculation that tells the viewer what they can save or earn, a strong search pain plus a specific tool name. Topics that did not: big-company gossip, macro news, vague inspiration.
-- One video answers one question. Put the word people search into the first ten characters of the title, the spoken opening and the cover.
+## 0. Beginner-proof preflight (install location & missing tools)
 
-## 2. Visual system
+Assume the user does not code and has never set up video tools:
+1. **Skill install location**: if asked to install this skill, place the entire `faceless-tech-explainer/` folder (including `SKILL.md` and `references/`) into the active agent's skills directory (`~/.claude/skills/`, `~/.codex/skills/`, `~/.gemini/config/skills/`, or prepare a `.zip` for Doubao Desktop `技能 → 我的技能 → 上传技能`).
+2. **Check & auto-install tools (ask permission once in plain words)**: test `ffmpeg -version`, `python --version` (or `python3`), `edge-tts --version`, and `node -v`. Install what is missing (`winget install Gyan.FFmpeg` / `brew install ffmpeg`, `pip install edge-tts`, `npm i playwright && npx playwright install chromium`).
+3. **Never dump raw logs on beginners**: handle errors quietly, offer clean fallbacks (e.g., use user-supplied recordings or Playwright screen captures when no B-roll is provided), and talk to the user in plain everyday words.
 
-- Lock one visual style before the first episode: colours, fonts, a small library of animated components (cards, comparison tables, callouts, counters). Every video uses the same library. Do not change skin per episode; add new components in the same style instead. Do not copy another creator's palette or subtitles.
-- Background: real footage (stock or your own) and real screen recordings with a real cursor. Never draw a software interface with an image generator. When showing your own product, reproduce the real interface from its real styles, and show only states that exist: no fake pop-ups, no fake typing, no invented glow.
-- The cursor is hidden until just before a click (about 0.3 s fade-in) and fades out after (about 0.35 s). While AI is working on its own, no cursor.
-- No permanent corner avatar and no fake animated voice bars: give the screen to footage and recordings.
-- Anonymise everything on screen: no real customers, private paths, keys or voice IDs. Use fictional data.
-- No footage reuse from older videos: every picture serves this video's narration.
-- A 5-second product or app transition is fine in the middle once the useful content has been delivered; the first 15 seconds are for the viewer's problem and the test conflict, not your product.
+## 1. Audience rule: zero jargon, zero lecture tone
 
-## 3. Pace and sync
+- **Assume the viewer knows zero code.** Write every spoken sentence so someone with no technical background immediately gets it.
+- **Cut developer jargon and raw data dumps**: do not recite command flags, hex codes, software licenses, median cut counts, frame counts, or wall-of-bars statistics charts. Show the **real visual result** instead of reading metrics.
+- **Never expect beginners to manually clone repos or hunt for buttons.** When teaching an AI tool or skill, show the user how to hand the link or task to *any* capable AI agent they already have (e.g., Claude Code, Codex, Antigravity, Doubao Desktop Work Mode, or another agent) with one plain-language sentence so the agent handles downloading, installing, and running it.
+- **Talk like an excited friend, not a lecturer.** Avoid "First / Second / Third" textbook lists, news-anchor stiffness, or hype clickbait words.
 
-- New picture every 4 to 8 seconds; no single shot over about 11 seconds; no shot repeated; no slow zoom without purpose (a push-in of 0.55 to 0.95 s is a gesture, over 1.4 s is a drift).
-- When the voice says a key word, the picture changes to the matching state within about 0.08 to 0.15 s. During pauses, something local still changes every 2 to 5 seconds.
-- Keep the background footage bright and clear; do not cover it with grey haze.
-- Turn abstract ideas into physical images that change as the point is made:
+## 2. Visual system: real moving video, zero AI-PPT feel
 
-| Abstract idea | Physical image |
-|---|---|
-| Quality quietly dropping | A glass of strong juice topped up with water until it is pale |
-| Subscription not worth it | A scale with a price tag on one side and a few small items on the other, tipping toward the tag |
-| Weekly allowance nearly used up | A 7-day water tank, level dropping day by day, "half" on day 2, "empty" on day 4 |
-| Capability ceiling | Blocks stacked until a ceiling beam presses on them |
-| Billing difference | Usage meter racing up against a flat monthly line |
+- **Lock one clean visual identity** (for example, a dark charcoal-and-gold palette) before Episode 1. Never switch skins randomly between episodes; add new animated components inside the same visual family.
+- **Backgrounds must stay alive**: lay real muted stock footage or real screen recordings on the base video track. Keep footage clear (no heavy muddy grey overlay). Never leave dead solid-black boxes filled with bullet points.
+- **Every showcase card plays real moving video**:
+  - Put real playing `<video>` clips (or transparent video window slots synced to a multi-track compositor) inside comparison and breakdown cards.
+  - **Never stuff static screenshots or tiny 4x3 contact-sheet thumbnail walls into cards.**
+  - **Never stretch or squash images non-proportionally** (no `object-fit: fill`, no cropping a square image into a thin 5:1 scrolling banner — it always turns blurry and distorted).
+  - **Never draw fake animated audio wave bars** in the corner to fake motion.
+- **Before vs. After must be real video vs. real video**: show the actual old boring clip playing side by side against the upgraded clip, instead of drawing static red/gold text boxes describing the difference.
 
-## 4. Structure for a comparison or review
+## 3. Mobile-first readability & hand-holding UI demos
 
-1. Open with a proof number: what you saved or got for free. Avoid frightening on-screen amounts of money in the first seconds.
-2. One card per tool: one physical image, one judgment, one point an expert would argue about. Do not read specs.
-3. Close with a summary table the viewer wants to screenshot.
+Most viewers watch on a 6-inch phone screen. If a label looks small on a desktop monitor, it is unreadable on mobile.
 
-## 5. Voice and subtitles
+- **One big focal point per screen**: at 1080p, keep body text >= 28 px and key headlines >= 52 px. Never crowd 3-4 tiny shrunken phone screenshots side by side in one frame.
+- **Show phones one at a time, large**: display a single large phone frame (65-75% of screen height) playing a real screen recording so every tap and message is crystal clear.
+- **Hand-holding software tutorial trio (for teaching beginners how to use an AI agent)**:
+  1. **3x localized zoom (250%-350%)** straight onto the exact button, dropdown menu, or prompt box being clicked — do not show the entire cluttered desktop window.
+  2. **Oversized crisp white-and-black cursor** moving smoothly to click the exact control.
+  3. **Bright yellow highlighter sweep** lighting up each phrase of the plain-language prompt inside the input box in sync with the narration.
 
-- Use a natural-sounding voice at 1.0x speed; do not speed it up past about 4 percent, which makes it audibly synthetic.
-- Word-level timing from a speech model; subtitles on a single line, no box. As a reference line length: 15 Chinese characters, 44 English characters on landscape, 26 English characters on portrait. These are our limits for readability, not platform rules.
-- Chinese and English versions are separate edits written for each audience, not translations of one script. See `multi-platform-release` for which orientation each platform wants.
+## 4. Lively presenter integration (optional on-screen host or avatar)
+
+If you use an on-screen presenter or digital avatar:
+- **Lively, smiling, warm energy**: never stiff, deadpan, or news-anchor serious. Match voice tone and facial motion to friendly enthusiasm.
+- **Half-body framing only**: avoid awkward tight face close-ups.
+- **Never leave the presenter talking alone for 30 seconds**: whenever they hit a key takeaway, pop a bold **side card** or a **large single phone video window** into the right-hand safe area (never blocking the face).
+- **Live talking corner bubble during UI walkthroughs**: while showing a 3x zoomed software screen, you may place a real, lip-synced, actively speaking circular video window of the presenter in the bottom-left corner (strictly real talking video — never a frozen avatar photo or fake voice bars).
+- **Audio first, lip-sync second**: finalize the expressive voice track first, then drive lip-sync from that exact audio file. Never stretch silent footage to fit audio afterwards.
+
+## 5. High-frequency pacing & sync
+
+- **Refresh the screen every 4 to 8 seconds**: never let a single non-presenter explanatory card or static layout sit unchanged for more than 10 seconds while talking over it. Break long explanations into distinct 4-7 second visual beats.
+- **No aimless slow zooms**: a purposeful push-in takes 0.55-0.95 s; dragging a zoom past 1.4 s feels like a slideshow.
+- **Keyword micro-lag**: pop headlines, callouts, and highlights 0.08-0.15 s *after* the spoken keyword starts, landing cleanly in 0.22-0.30 s.
+- **Natural 1.0x voice & single-line subtitles**: never speed up voice past 1.04x. Align word-level timestamps and burn clean single-line, box-free subtitles (<= 15 Chinese chars / <= 44 English chars on landscape; <= 26 chars on portrait).
+- **Product demo placement**: deliver the viewer's main payoff first; weave your own product/app in naturally after the core value (never as a hard ad in the first 15 seconds).
 
 ## 6. Vertical (9:16) safe zones
 
-Phone overlays cover parts of the frame. On one 1080 by 1920 phone we measured: nothing important in the top 290 px; subtitle band starting near y=1055 with a right margin of about 195 px (the like/share column sits at the right edge) and a left margin of 44 px; the bottom area below about y=1280 is covered by the caption and navigation bar. Keep text out of it, but still fill the bottom with picture; never leave empty black. Check your result with a red mask over the unsafe areas before export, and see `cover-specs` for covers.
+On 1080x1920 vertical platforms (Shorts, TikTok, Reels): keep critical text and cards out of the top 290 px, bottom 640 px, and right 195 px (where icons sit). Always fill the bottom with live video — never leave black letterbox bars. For Shorts without custom thumbnails, put bold readable hook text inside the safe zone in the first 0.5 seconds.
 
-## 7. Before export
+## 7. Starter stage blueprint & pre-export checklist
 
-1. Check each platform's AI-content label and disclosure rules (see `tiktok-account-setup`).
-2. Export at the highest resolution your pipeline reaches and watch the whole thing once with sound; subtitles and visuals separately.
-3. Title, cover and release copy: `video-packaging`, `cover-specs`, `series-release-copy`.
-4. Keep a short list of the sources for every claim and number in the script, with the date of each source.
+See `references/stage-blueprint.md` for a clean, dependency-free HTML/CSS/JS component recipe (dark-gold glass theme, real-video card slots, side pop-up cards, single large phone frame, 3x UI zoom + giant cursor + yellow highlighter, and deterministic frame-by-frame rendering with zero CSS transition flicker).
+
+Before exporting and publishing:
+1. Check every claim and tool name against official docs (and never expose private keys, personal paths, or real customer data).
+2. Watch the full rendered cut end to end (or run a multimodal video audit; if your agent cannot ingest MP4 directly, extract 1-fps contact sheets via `ffmpeg -i out/final_1080p.mp4 -vf "fps=1,scale=480:-1,tile=4x3" audit_%02d.jpg` and inspect every sheet) checking: audio clarity, single-line subtitles, zero language leakage, crisp aspect ratios (zero squashed images), lip-sync accuracy, and fast 4-8 s visual changes.
+3. Export a finished playable MP4 at the highest resolution your workflow supports (`1920x1080` or `3840x2160` for 16:9 landscape; `1080x1920` for 9:16 vertical). If optional companion skills (`cover-specs`, `video-packaging`, `multi-platform-release`) are installed, run them next; otherwise deliver clean titles and safe-zone thumbnails directly.
